@@ -1,8 +1,8 @@
 const express = require('express')
-const mongoose = requiere('mongoose')
+const mongoose = require('mongoose')
 const CarsRouter = require('./routes/cars.routes')
-const notFound = require('./middleware/notFound')
-const errorHandler = require('./middleware/errorHandler')
+const notFound = require('./src/middleware/notFound')
+const errorHandler = require('./src/middleware/errorHandler')
 
 const app = express()
 app.use(express.json())

@@ -53,9 +53,12 @@ exports.updateCar = async (req, res, next) => {
 exports.deleteCar = async (req, res, next) => {
   try {
     const { id } = req.params
-    if (!mongoose3.Types.ObjectId.isValid(id)) return res.status(400).json({ message: 'Invalid id' })
+    if (!mongoose3.Types.ObjectId.isValid(id))
+      return res.status(400).json({ message: 'Invalid id' })
     const deleted = await Car.findByIdAndDelete(id)
     if (!deleted) return res.status(400).json({ message: 'Car not found' })
-    return res.status(200).json({ message: 'Car deleted', deleted})
+    return res.status(200).json({ message: 'Car deleted', deleted })
+  } catch (err) {
+    next(err)
   }
 }
